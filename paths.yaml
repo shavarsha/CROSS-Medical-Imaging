@@ -1,0 +1,3 @@
+# Edit these two paths for your installation.
+data_root: ~/Datasets
+output_root: outputs

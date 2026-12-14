@@ -1,0 +1,69 @@
+# Derm7pt -> HAM10000, PH2, ISIC2019 (HAM overlaps removed).
+# Melanoma versus other diagnoses.
+# Dataset paths are relative to data_root in paths.yaml.
+domain: dermatology
+source: derm7pt
+external:
+- ham10000
+- ph2
+- isic2019
+seed: 42
+canonical_size: 448
+color: true
+split:
+  mode: official
+datasets:
+  derm7pt:
+    builder: derm7pt
+    root: release_v0
+    image_column: derm
+  ham10000:
+    builder: ham10000
+    root: ham10000
+  ph2:
+    builder: ph2
+    root: PH2Dataset
+    melanoma_values:
+    - 2
+  isic2019:
+    builder: isic2019
+    root: ham_removed_isic19
+encoders:
+- resnet50_in1k
+- densenet121_in1k
+- efficientnet_b0_in1k
+- convnext_base_in22k
+- vit_base_in21k
+- dino_vitb16
+- mae_vitb16
+- dinov2_vits14
+- dinov2_vitb14
+- dinov2_vitl14
+- clip_vitb16_openai
+- clip_vitl14_openai
+- siglip_vitb16
+- biomedclip
+- rad_dino
+- swin_base_in1k
+- deit_base_in1k
+- coatnet0_in1k
+- maxvit_tiny_in1k
+- caformer_s18_in1k
+- mixer_b16_in21k
+- eva02_mim_vitb14
+- convnextv2_fcmae_base
+- ijepa_vith14
+- mae_vitl16
+- dinov2reg_vitb14
+- openclip_vitb16_laion2b
+- openclip_vitl14_laion2b
+- clip_convnext_base_laion2b
+- clip_rn50_openai
+- siglip2_vitb16
+- siglip_so400m
+- evaclip_vitb16
+extraction:
+  device: cuda:1
+  batch_size: 64
+  num_workers: 16
+  amp: true

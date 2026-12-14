@@ -1,0 +1,72 @@
+# CBIS-DDSM -> CMMD. Mass images; malignant versus benign.
+# Dataset paths are relative to data_root in paths.yaml.
+domain: mammography
+source: cbis
+external:
+- cmmd
+seed: 42
+canonical_size: 448
+color: false
+split:
+  mode: official
+datasets:
+  cbis:
+    builder: cbis_ddsm
+    root: CBIS-DDSM
+    prep: dicom
+    prepared_dir: prepared/cbis
+    abnormality_types:
+    - mass
+    concept_groups:
+    - mass_shape
+    - mass_margin
+    concepts_include_bwc: true
+    min_concept_count: 20
+    valid_fraction: 0.2
+    seed: 42
+  cmmd:
+    builder: cmmd
+    root: CMMD
+    prep: dicom
+    prepared_dir: prepared/cmmd
+    abnormality_types:
+    - mass
+encoders:
+- resnet50_in1k
+- densenet121_in1k
+- efficientnet_b0_in1k
+- convnext_base_in22k
+- vit_base_in21k
+- dino_vitb16
+- mae_vitb16
+- dinov2_vits14
+- dinov2_vitb14
+- dinov2_vitl14
+- clip_vitb16_openai
+- clip_vitl14_openai
+- siglip_vitb16
+- biomedclip
+- rad_dino
+- swin_base_in1k
+- deit_base_in1k
+- coatnet0_in1k
+- maxvit_tiny_in1k
+- caformer_s18_in1k
+- mixer_b16_in21k
+- eva02_mim_vitb14
+- convnextv2_fcmae_base
+- ijepa_vith14
+- mae_vitl16
+- dinov2reg_vitb14
+- openclip_vitb16_laion2b
+- openclip_vitl14_laion2b
+- clip_convnext_base_laion2b
+- clip_rn50_openai
+- siglip2_vitb16
+- siglip_so400m
+- evaclip_vitb16
+extraction:
+  device: cuda:1
+  batch_size: 64
+  num_workers: 16
+  amp: true

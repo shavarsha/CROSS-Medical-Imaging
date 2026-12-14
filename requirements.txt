@@ -1,0 +1,32 @@
+# Core numerical audit and table/figure generation
+numpy
+pandas
+scipy
+scikit-learn
+PyYAML
+Pillow
+matplotlib
+threadpoolctl
+jinja2
+# Dataset preparation
+pydicom
+openpyxl
+pylibjpeg
+pylibjpeg-libjpeg
+# Frozen encoder extraction and neural decomposition baselines
+# Install torch/torchvision matching your CUDA runtime before the other packages.
+torch
+torchvision
+timm
+open_clip_torch
+transformers
+huggingface-hub
+concept-erasure==0.2.4
+pytorch-lightning>=2
+torchmetrics
+torch-explain
+ray[air,tune]>=2.7
+pynvml
+h5py
+tensorboard
+ripser
