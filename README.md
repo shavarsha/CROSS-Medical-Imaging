@@ -66,7 +66,7 @@ for domain in dermatology mammography retina; do
 
 The script prints dataset statistics, counts of eligible references, and final encoder summaries. `--source-only` omits all target loading and writes separate source-only results; `--encoders` supports small checks without overwriting the full paper scores. Neither option produces the complete paper tables. Full table generation requires all 33 encoders across all domains.
 
-## 3. Generate all main-paper tables from one file
+## 3. Generate all main-paper tables
 
 ```bash
 # Main paper: ID AUC marginal; other scores adjusted for ID AUC;
@@ -83,7 +83,7 @@ All modes retain direction alignment (Entropy, ECE, TopoGeoScore are multiplied 
 
 For each cell, the script calculates nominal two-sided t-approximation p-values (df = n − 2 − the number of controls) and 95% percentile CIs from 2,000 joint encoder-level bootstrap draws (seed 0), with ranks and control regression recomputed per draw. Full precision values are always saved; `--show-ci` also prints the intervals. Output is separated by correlation mode in `paper_tables/`, including Table 1–3 CSVs, optional LaTeX, and `paper_statistics.csv`. 
 
-## 4. Reproduce Figure 2
+## 4. Generate Figure 2
 
 ```bash
 for domain in dermatology mammography retina; do
@@ -94,6 +94,3 @@ python scripts/plot_decomposition_summary.py
 ```
 
 The decomposition comparison fits DCRM (200 epochs maximum, patience 20, residual dimension 64), GAN (100 epochs maximum, patience 20, 64-dimensional concept/residual latents), and the official LEACE eraser, as in the paper. DCRM and GAN ridge-adjusted residuals use alpha=10. The probe evaluates exactly the eleven representations plotted in Figure 2 on the TEST source, using training-only scaling and logistic probes. The final script uses the paper's concept component `Hc` and mean concept AUROC ± sample SD across 33 encoders. It writes PDF, PNG, SVG, and a CSV with the numerical mean/SD to `paper_figures/`. The original dimensions, domain colors, marker types, and chance line are preserved. 
-
-
-
