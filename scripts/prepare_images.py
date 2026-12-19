@@ -22,9 +22,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ccaudit import builders  # noqa: E402
-from ccaudit.config import load_config  # noqa: E402
-from ccaudit.prepare import DEFAULT_SIZE, PREPARERS, prepared_path  # noqa: E402
+from ccaudit import builders 
+from ccaudit.config import load_config  
+from ccaudit.prepare import DEFAULT_SIZE, PREPARERS, prepared_path  
 
 
 # Prepare one image and report success or failure.
@@ -33,7 +33,7 @@ def _job(args):
     try:
         info = PREPARERS[kind](src, dst, size)
         return {"ok": True, **info}
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:  
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
 
 
